@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
 use Rector\Config\RectorConfig;
-use Rector\Set\ValueObject\LevelSetList;
 use Rector\Set\ValueObject\SetList;
 
 return RectorConfig::configure()
@@ -15,13 +13,11 @@ return RectorConfig::configure()
     ->withSkip([
         __DIR__ . '/vendor',
     ])
-    ->withSets([
-        SetList::CODE_QUALITY,
-        SetList::DEAD_CODE,
-        SetList::EARLY_RETURN,
-        SetList::TYPE_DECLARATION,
-        LevelSetList::UP_TO_PHP_82,
-    ])
-    ->withRules([
-        InlineConstructorDefaultToPropertyRector::class,
-    ]);
+    ->withPreparedSets(
+        deadCode: true,
+        codeQuality: true,
+        typeDeclarations: true,
+        // Older Rector versions keep early-return rules separate from code quality.
+        earlyReturn: defined(SetList::class . '::EARLY_RETURN'),
+    )
+    ->withPhpSets(php82: true);

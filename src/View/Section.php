@@ -11,6 +11,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Components\Tabs;
+use Illuminate\Contracts\View\View;
 
 class Section extends BaseView
 {
@@ -81,16 +82,6 @@ class Section extends BaseView
         ];
     }
 
-    public static function getDesignFormSchema(): array
-    {
-        return parent::getDesignFormSchema();
-    }
-
-    public static function getAdvancedFormSchema(): array
-    {
-        return parent::getAdvancedFormSchema();
-    }
-
     /**
      * Build inline styles for section wrapper.
      */
@@ -131,7 +122,7 @@ class Section extends BaseView
         return implode('; ', $styles);
     }
 
-    public function render(): \Illuminate\Contracts\View\View
+    public function render(): View
     {
         return view('layup::components.section');
     }
