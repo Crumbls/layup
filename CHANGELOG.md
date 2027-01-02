@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Widget auto-discovery now runs when a Filament panel and Layup's developer commands initialize the registry.
 - Removed a leftover browser console log from the builder initializer.
 
+## [1.7.1](https://github.com/Crumbls/layup/compare/v1.7.0...v1.7.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* validate video playlist embeds in both layouts ([2584e40](https://github.com/Crumbls/layup/commit/2584e40a2d5e7169cd3600cc4f209ac7a041d126))
+
 ## [1.7.0](https://github.com/Crumbls/layup/compare/v1.6.2...v1.7.0) - 2026-10-20
 
 ### Fixed
