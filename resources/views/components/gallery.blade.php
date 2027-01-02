@@ -23,6 +23,7 @@
         @php
             $imgSrc = is_array($image) ? ($image['src'] ?? $image['image'] ?? $image['url'] ?? '') : $image;
             $imgAlt = is_array($image) ? ($image['alt'] ?? $image['caption'] ?? '') : ($captions[$idx] ?? '');
+            $imgSrc = is_string($imgSrc) ? $imgSrc : '';
             $imgUrl = str_starts_with($imgSrc, 'http') ? $imgSrc : asset('storage/' . $imgSrc);
         @endphp
         @if(!empty($imgSrc))
@@ -31,7 +32,7 @@
                     <img src="{{ $imgUrl }}" alt="{{ $imgAlt }}" loading="lazy"
                          class="w-full h-auto block hover:scale-105 transition-transform duration-300 cursor-pointer"
                          data-lightbox-src="{{ $imgUrl }}"
-                         @click="show('{{ $imgUrl }}')" />
+                         @click="show($el.dataset.lightboxSrc)" />
                 @else
                     <img src="{{ $imgUrl }}" alt="{{ $imgAlt }}" loading="lazy"
                          class="w-full h-auto block hover:scale-105 transition-transform duration-300" />

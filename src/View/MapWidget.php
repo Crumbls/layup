@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Crumbls\Layup\View;
 
+use Crumbls\Layup\Support\EmbedMarkup;
+use Crumbls\Layup\Support\EmbedUrl;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -38,6 +40,7 @@ class MapWidget extends BaseWidget
                 ->helperText(__('layup::widgets.map.enter_an_address_or_place_name'))
                 ->nullable(),
             Textarea::make('embed')
+                ->rule(EmbedUrl::rule(EmbedMarkup::validated(...)))
                 ->label(__('layup::widgets.map.embed_code'))
                 ->helperText(__('layup::widgets.map.paste_a_google_maps_or_other_embed_iframe_override'))
                 ->rows(4)

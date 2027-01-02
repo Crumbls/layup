@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Crumbls\Layup\View;
 
+use Crumbls\Layup\Support\EmbedUrl;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 
@@ -44,7 +45,8 @@ class AudioWidget extends BaseWidget
                 ->directory('layup/audio'),
             TextInput::make('url')
                 ->label(__('layup::widgets.audio.or_audio_url'))
-                ->url()
+                ->type('url')
+                ->rule(EmbedUrl::rule())
                 ->nullable()
                 ->helperText(__('layup::widgets.audio.direct_link_to_an_audio_file_used_if_no_file_is_up')),
             FileUpload::make('cover')

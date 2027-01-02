@@ -1,6 +1,6 @@
 @php
     $vis = \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []);
-    $testimonials = $data['testimonials'] ?? [];
+    $testimonials = array_values($data['testimonials'] ?? []);
     $speed = (int)($data['autoplay_speed'] ?? 5000);
 @endphp
 @if(count($testimonials) > 0)
@@ -14,7 +14,7 @@
         @if($speed > 0) interval: null, @endif
         init() {
             @if($speed > 0)
-            this.interval = setInterval(() => this.next(), {{ $speed }});
+            this.interval = setInterval(() => this.next(), @js($speed));
             @endif
         },
         next() { this.current = (this.current + 1) % this.total },

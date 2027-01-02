@@ -1,5 +1,6 @@
 @php
     $settings = $section['settings'] ?? [];
+    $settings['background_video'] = \Crumbls\Layup\Support\EmbedUrl::http($settings['background_video'] ?? null);
     $vis = \Crumbls\Layup\View\BaseView::visibilityClasses($settings['hide_on'] ?? []);
     $sectionStyles = \Crumbls\Layup\View\Section::buildSectionStyles($settings);
     $overlayColor = $settings['overlay_color'] ?? '#000000';

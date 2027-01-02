@@ -1,8 +1,9 @@
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div
         x-data="{
-            state: $wire.$entangle('{{ $getStatePath() }}'),
+            state: $wire.$entangle(@js($getStatePath())),
             hovering: null,
+            color: @js($getColor()),
         }"
         class="lyp-span-picker"
     >
@@ -22,7 +23,7 @@
                         'lyp-span-block--hover': hovering !== null && i <= hovering && i > state,
                         'lyp-span-block--fade': hovering !== null && hovering < state && i > hovering && i <= state,
                     }"
-                    :style="i <= state ? 'background: {{ $getColor() }}; border-color: {{ $getColor() }}' : ''"
+                    :style="i <= state ? { background: color, borderColor: color } : {}"
                 >
                     <span
                         class="lyp-span-block-num"

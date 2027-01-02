@@ -1,13 +1,13 @@
 @php
     $vis = \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []);
-    $pos = $data['initial_position'] ?? 50;
+    $pos = is_numeric($data['initial_position'] ?? null) ? min(100, max(0, (int) $data['initial_position'])) : 50;
 @endphp
 @if(!empty($data['before_image']) && !empty($data['after_image']))
 <div @if(!empty($data['id']))id="{{ $data['id'] }}"@endif
      class="relative overflow-hidden select-none {{ $vis }} {{ $data['class'] ?? '' }}"
      style="{{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}"
      {!! \Crumbls\Layup\View\BaseView::animationAttributes($data, hasAlpineData: true) !!}
-     x-data="{ pos: {{ $pos }}, dragging: false }"
+     x-data="{ pos: @js($pos), dragging: false }"
      @mousedown="dragging = true"
      @mouseup.window="dragging = false"
      @mousemove.window="if (dragging) { const r = $el.getBoundingClientRect(); pos = Math.max(0, Math.min(100, ((event.clientX - r.left) / r.width) * 100)); }"

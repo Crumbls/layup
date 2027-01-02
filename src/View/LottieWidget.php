@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Crumbls\Layup\View;
 
+use Crumbls\Layup\Support\EmbedUrl;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -35,7 +36,8 @@ class LottieWidget extends BaseWidget
         return [
             TextInput::make('src')
                 ->label(__('layup::widgets.lottie.lottie_json_url'))
-                ->url()
+                ->type('url')
+                ->rule(EmbedUrl::rule())
                 ->helperText(__('layup::widgets.lottie.url_to_a_json_lottie_file_from_lottiefiles_etc'))
                 ->required()
                 ->columnSpanFull(),

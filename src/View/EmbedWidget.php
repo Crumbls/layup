@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Crumbls\Layup\View;
 
+use Crumbls\Layup\Support\EmbedMarkup;
+use Crumbls\Layup\Support\EmbedUrl;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -34,6 +36,7 @@ class EmbedWidget extends BaseWidget
     {
         return [
             Textarea::make('html')
+                ->rule(EmbedUrl::rule(EmbedMarkup::validated(...)))
                 ->label(__('layup::widgets.embed.embed_code'))
                 ->helperText(__('layup::widgets.embed.paste_embed_html_iframe_script_etc'))
                 ->rows(6)

@@ -1,5 +1,9 @@
-@php $vis = \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []); $quotes = $data['quotes'] ?? []; @endphp
-<div @if(!empty($data['id']))id="{{ $data['id'] }}"@endif class="text-center py-8 {{ $vis }} {{ $data['class'] ?? '' }}" style="{{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}" {!! \Crumbls\Layup\View\BaseView::animationAttributes($data, hasAlpineData: true) !!} x-data="{ active: 0, total: {{ count($quotes) }} }" x-init="setInterval(() => active = (active + 1) % total, {{ ($data['interval'] ?? 5) * 1000 }})">
+@php
+    $vis = \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []);
+    $quotes = array_values($data['quotes'] ?? []);
+    $interval = is_numeric($data['interval'] ?? null) ? (int) ($data['interval'] * 1000) : 5000;
+@endphp
+<div @if(!empty($data['id']))id="{{ $data['id'] }}"@endif class="text-center py-8 {{ $vis }} {{ $data['class'] ?? '' }}" style="{{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}" {!! \Crumbls\Layup\View\BaseView::animationAttributes($data, hasAlpineData: true) !!} x-data="{ active: 0, total: {{ count($quotes) }} }" x-init="setInterval(() => active = (active + 1) % total, @js($interval))">
     @foreach($quotes as $i => $q)
         <div x-show="active === {{ $i }}" x-transition.opacity>
             <p class="text-lg md:text-2xl italic text-gray-700 dark:text-gray-200 mb-3">"{{ $q['text'] ?? '' }}"</p>

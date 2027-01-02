@@ -3,8 +3,8 @@
     $words = $data['words'] ?? [];
     // Handle both simple array and Filament repeater format
     $wordList = array_map(fn($w) => is_array($w) ? ($w['word'] ?? '') : $w, $words);
-    $speed = $data['speed'] ?? 100;
-    $pause = $data['pause'] ?? 2000;
+    $speed = is_numeric($data['speed'] ?? null) ? (int) $data['speed'] : 100;
+    $pause = is_numeric($data['pause'] ?? null) ? (int) $data['pause'] : 2000;
     $loop = !empty($data['loop']);
     $cursorColor = $data['cursor_color'] ?? 'var(--layup-primary)';
 @endphp
@@ -13,7 +13,7 @@
      style="{{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}"
      {!! \Crumbls\Layup\View\BaseView::animationAttributes($data, hasAlpineData: true) !!}
      x-data="{
-        words: {{ json_encode(array_values($wordList)) }},
+        words: @js(array_values($wordList)),
         current: '',
         wordIdx: 0,
         charIdx: 0,
@@ -27,7 +27,7 @@
                 this.current = word.substring(0, this.charIdx + 1);
                 this.charIdx++;
                 if (this.charIdx >= word.length) {
-                    setTimeout(() => { this.deleting = true; this.type(); }, {{ $pause }});
+                    setTimeout(() => { this.deleting = true; this.type(); }, @js($pause));
                     return;
                 }
             } else {
@@ -39,7 +39,7 @@
                     @unless($loop)if (this.wordIdx >= this.words.length - 1 && this.charIdx <= 0) { this.current = this.words[this.wordIdx]; return; }@endunless
                 }
             }
-            setTimeout(() => this.type(), this.deleting ? {{ intval($speed / 2) }} : {{ $speed }});
+            setTimeout(() => this.type(), this.deleting ? @js(intdiv($speed, 2)) : @js($speed));
         }
      }"
 >

@@ -7,7 +7,7 @@
 <x-dynamic-component :component="$getFieldWrapperView()" :field="$field">
     <div
         x-data="{
-            state: $wire.$entangle('{{ $statePath }}'),
+            state: $wire.$entangle(@js($statePath)),
             customColor: null,
             presets: @js($swatches),
             init() {
@@ -33,9 +33,10 @@
         @foreach($swatches as $name => $hex)
             <button
                 type="button"
-                x-on:click="pickPreset('{{ $hex }}')"
-                x-bind:style="state && state.toLowerCase() === '{{ strtolower($hex) }}'
-                    ? 'display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 9999px; border: none; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 150ms; background: color-mix(in oklab, {{ $hex }} 12%, transparent); color: var(--gray-950); box-shadow: 0 0 0 2px {{ $hex }};'
+                data-color="{{ $hex }}"
+                x-on:click="pickPreset($el.dataset.color)"
+                x-bind:style="state && state.toLowerCase() === $el.dataset.color.toLowerCase()
+                    ? 'display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 9999px; border: none; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 150ms; background: color-mix(in oklab, ' + $el.dataset.color + ' 12%, transparent); color: var(--gray-950); box-shadow: 0 0 0 2px ' + $el.dataset.color + ';'
                     : 'display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 9999px; border: none; cursor: pointer; font-size: 12px; font-weight: 500; transition: all 150ms; background: var(--gray-100); color: var(--gray-700);'"
             >
                 <span style="display: block; width: 20px; height: 20px; border-radius: 50%; background-color: {{ $hex }}; flex-shrink: 0;"></span>
