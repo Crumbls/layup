@@ -1,7 +1,7 @@
 @php
     $vis = \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []);
     $layout = $data['layout'] ?? 'list';
-    $videos = $data['videos'] ?? [];
+    $videos = \Crumbls\Layup\View\VideoPlaylistWidget::playableVideos($data['videos'] ?? []);
 @endphp
 <div @if(!empty($data['id']))id="{{ $data['id'] }}"@endif
      class="{{ $vis }} {{ $data['class'] ?? '' }}"
@@ -12,11 +12,10 @@
     @if($layout === 'list' && !empty($videos))
         <div class="aspect-video mb-4 rounded-lg overflow-hidden bg-black">
             @foreach($videos as $i => $video)
-                @php
-                    $url = $video['url'] ?? '';
-                    $embedUrl = str_contains($url, 'youtube') ? 'https://www.youtube.com/embed/' . (parse_url($url, PHP_URL_QUERY) ? collect(explode('&', parse_url($url, PHP_URL_QUERY)))->mapWithKeys(fn($p) => [explode('=', $p)[0] => explode('=', $p)[1] ?? ''])->get('v', '') : basename(parse_url($url, PHP_URL_PATH))) : $url;
-                @endphp
-                <iframe x-show="active === {{ $i }}" src="" :src="active === {{ $i }} ? '{{ $embedUrl }}' : ''" class="w-full h-full" allowfullscreen></iframe>
+                <iframe x-show="active === {{ $i }}"
+                        data-embed-url="{{ $video['url'] ?? '' }}"
+                        :src="active === {{ $i }} ? $el.dataset.embedUrl : null"
+                        class="w-full h-full" allowfullscreen></iframe>
             @endforeach
         </div>
         <div class="space-y-1">
@@ -33,11 +32,7 @@
             @foreach($videos as $video)
                 <div>
                     <div class="aspect-video rounded-lg overflow-hidden bg-black mb-2">
-                        @php
-                            $url = $video['url'] ?? '';
-                            $embedUrl = str_contains($url, 'youtube') ? 'https://www.youtube.com/embed/' . (parse_url($url, PHP_URL_QUERY) ? collect(explode('&', parse_url($url, PHP_URL_QUERY)))->mapWithKeys(fn($p) => [explode('=', $p)[0] => explode('=', $p)[1] ?? ''])->get('v', '') : basename(parse_url($url, PHP_URL_PATH))) : $url;
-                        @endphp
-                        <iframe src="{{ $embedUrl }}" class="w-full h-full" allowfullscreen loading="lazy"></iframe></div>
+                        <iframe src="{{ $video['url'] ?? '' }}" class="w-full h-full" allowfullscreen loading="lazy"></iframe></div>
                     <div class="font-medium text-sm">{{ $video['title'] ?? '' }}</div></div>
             @endforeach
         </div>
