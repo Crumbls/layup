@@ -8,7 +8,7 @@
      style="perspective: 1000px; height: {{ $height }}; {{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}"
      {!! \Crumbls\Layup\View\BaseView::animationAttributes($data) !!}
 >
-    <div class="relative w-full h-full transition-transform duration-700" style="transform-style: preserve-3d; group-hover:transform: {{ $dir }}" x-data="{ flipped: false }" @mouseenter="flipped = true" @mouseleave="flipped = false" :style="flipped ? 'transform: {{ $dir }}' : ''">
+    <div class="relative w-full h-full transition-transform duration-700" style="transform-style: preserve-3d; group-hover:transform: {{ $dir }}" x-data="{ flipped: false }" @mouseenter="flipped = true" @mouseleave="flipped = false" :style="flipped ? { transform: @js($dir) } : {}">
         {{-- Front --}}
         <div class="absolute inset-0 rounded-xl flex flex-col items-center justify-center p-3 md:p-6 text-white dark:text-white text-center" style="backface-visibility: hidden; background-color: {{ $data['front_bg'] ?? 'var(--layup-primary)' }}">
             @if(!empty($data['front_title']))<h3 class="text-xl font-bold mb-2">{{ $data['front_title'] }}</h3>@endif

@@ -1,14 +1,14 @@
 @php
     $vis = \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []);
-    $testimonials = $data['testimonials'] ?? [];
+    $testimonials = array_values($data['testimonials'] ?? []);
     $autoplay = !empty($data['autoplay']);
-    $speed = $data['speed'] ?? 5000;
+    $speed = is_numeric($data['speed'] ?? null) ? (int) $data['speed'] : 5000;
 @endphp
 <div @if(!empty($data['id']))id="{{ $data['id'] }}"@endif
      class="relative {{ $vis }} {{ $data['class'] ?? '' }}"
      style="{{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}"
      {!! \Crumbls\Layup\View\BaseView::animationAttributes($data, hasAlpineData: true) !!}
-     x-data="layupSlider({{ count($testimonials) }}, {{ $autoplay ? 'true' : 'false' }}, {{ $speed }})"
+     x-data="layupSlider({{ count($testimonials) }}, {{ $autoplay ? 'true' : 'false' }}, @js($speed))"
 >
     @foreach($testimonials as $i => $t)
         <div x-show="isActive({{ $i }})" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="text-center px-4 py-4 md:px-8 md:py-6">

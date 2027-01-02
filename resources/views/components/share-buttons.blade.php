@@ -24,7 +24,7 @@
 >
     @foreach($networks as $network)
         @if($network === 'copy')
-            <button @click="navigator.clipboard.writeText(window.location.href); $el.textContent = '{{ __('layup::frontend.share_buttons.copied') }}'"
+            <button @click="navigator.clipboard.writeText(window.location.href); $el.textContent = @js(__('layup::frontend.share_buttons.copied'))"
                     class="inline-flex items-center gap-1 px-3 py-2 rounded text-sm text-white transition-colors"
                     style="background-color: #6b7280">
                 @if($style !== 'text') 

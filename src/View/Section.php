@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Crumbls\Layup\View;
 
 use Crumbls\Layup\Forms\Components\ColorPicker;
+use Crumbls\Layup\Support\EmbedUrl;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -45,7 +46,8 @@ class Section extends BaseView
                 ->maxSize(config('layup.uploads.max_size', 10240)),
             TextInput::make('background_video')
                 ->label(__('layup::widgets.section.background_video'))
-                ->url()
+                ->type('url')
+                ->rule(EmbedUrl::rule())
                 ->placeholder(__('layup::widgets.section.background_video_placeholder'))
                 ->nullable(),
             TextInput::make('background_gradient')

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Crumbls\Layup\View;
 
+use Crumbls\Layup\Support\EmbedUrl;
 use Crumbls\Layup\Support\WidgetContext;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -38,7 +39,8 @@ class VideoWidget extends BaseWidget
                 ->label(__('layup::widgets.video.video_url'))
                 ->helperText(__('layup::widgets.video.youtube_vimeo_or_direct_video_url'))
                 ->required()
-                ->url(),
+                ->type('url')
+                ->rule(EmbedUrl::rule(EmbedUrl::video(...))),
             Select::make('aspect')
                 ->label(__('layup::widgets.video.aspect_ratio'))
                 ->options(['16/9' => __('layup::widgets.video.16_9_widescreen'),
@@ -90,31 +92,29 @@ class VideoWidget extends BaseWidget
         return '▶ Video · ' . basename((string) $url);
     }
 
-    /**
-     * Normalize YouTube URLs to embed format on save.
-     */
     public static function onSave(array $data, ?WidgetContext $context = null): array
     {
-        if (! empty($data['url'])) {
-            $privacy = ! empty($data['privacy_enhanced']);
-            $data['embed_url'] = static::toEmbedUrl($data['url'], $privacy);
+        unset($data['embed_url']);
+        $source = static::source($data);
+        if ($source !== null) {
+            $data['embed_url'] = $source;
         }
 
         return $data;
     }
 
+    /** Recompute from the form field, including for imported or previously saved videos. */
+    public static function source(array $data): ?string
+    {
+        if (! is_string($data['url'] ?? null)) {
+            return null;
+        }
+
+        return EmbedUrl::http(static::toEmbedUrl($data['url'], ! empty($data['privacy_enhanced'])));
+    }
+
     protected static function toEmbedUrl(string $url, bool $privacyEnhanced = false): string
     {
-        if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/', $url, $m)) {
-            $domain = $privacyEnhanced ? 'www.youtube-nocookie.com' : 'www.youtube.com';
-
-            return "https://{$domain}/embed/{$m[1]}";
-        }
-
-        if (preg_match('/vimeo\.com\/(?:video\/)?(\d+)/', $url, $m)) {
-            return "https://player.vimeo.com/video/{$m[1]}";
-        }
-
-        return $url;
+        return EmbedUrl::video($url, $privacyEnhanced) ?? '';
     }
 }

@@ -1,8 +1,12 @@
-@php $slideCount = count($data['slides'] ?? []); @endphp
+@php
+    $slides = array_values($data['slides'] ?? []);
+    $slideCount = count($slides);
+    $speed = is_numeric($data['speed'] ?? null) ? (int) $data['speed'] : 5000;
+@endphp
 <section
         @if(!empty($data['id'])) id="{{ $data['id'] }}" @endif
 class="relative overflow-hidden {{ \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []) }} {{ $data['class'] ?? '' }}"
-        x-data="layupSlider({{ $slideCount }}, {{ ($data['autoplay'] ?? true) ? 'true' : 'false' }}, {{ $data['speed'] ?? 5000 }})"
+        x-data="layupSlider({{ $slideCount }}, {{ ($data['autoplay'] ?? true) ? 'true' : 'false' }}, @js($speed))"
         style="{{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}"
         {!! \Crumbls\Layup\View\BaseView::animationAttributes($data, hasAlpineData: true) !!}
         role="region"
@@ -14,7 +18,7 @@ class="relative overflow-hidden {{ \Crumbls\Layup\View\BaseView::visibilityClass
             class="relative min-h-[200px]"
             :aria-live="autoplay ? 'off' : 'polite'"
     >
-        @foreach(($data['slides'] ?? []) as $index => $slide)
+        @foreach($slides as $index => $slide)
             <div
                     x-show="isActive({{ $index }})"
                     x-transition:enter="transition ease-out duration-300"
@@ -78,7 +82,7 @@ class="relative overflow-hidden {{ \Crumbls\Layup\View\BaseView::visibilityClass
         {{-- Dot nav --}}
         @if($data['dots'] ?? true)
             <div class="flex justify-center gap-1.5 mt-3" role="tablist" aria-label="Slides">
-                @foreach(($data['slides'] ?? []) as $index => $slide)
+                @foreach($slides as $index => $slide)
                     <button
                             @click="goTo({{ $index }})"
                             class="w-2 h-2 rounded-full transition-colors"

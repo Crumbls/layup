@@ -4,7 +4,8 @@
     $numbered = !empty($data['numbered']);
     $collapsible = !empty($data['collapsible']);
     $sticky = !empty($data['sticky']);
-    $selector = implode(',', $levels);
+    $headings = array_filter((array) $levels, fn ($level) => in_array($level, ['h2', 'h3', 'h4'], true));
+    $selector = implode(',', $headings ?: ['h2', 'h3']);
 @endphp
 <nav @if(!empty($data['id']))id="{{ $data['id'] }}"@endif
      class="border dark:border-gray-700 rounded-lg p-4 {{ $sticky ? 'sticky top-4' : '' }} {{ $vis }} {{ $data['class'] ?? '' }}"
@@ -14,7 +15,7 @@
         open: {{ $collapsible ? 'false' : 'true' }},
         items: [],
         init() {
-            document.querySelectorAll('{{ $selector }}').forEach((el, i) => {
+            document.querySelectorAll(@js($selector)).forEach((el, i) => {
                 if (!el.id) el.id = 'toc-' + i;
                 this.items.push({ id: el.id, text: el.textContent, level: el.tagName.toLowerCase() });
             });

@@ -7,11 +7,11 @@
         'lg' => 'w-14 h-14 text-xl',
         default => 'w-12 h-12 text-base',
     };
-    $showAfter = $data['show_after'] ?? 300;
+    $showAfter = is_numeric($data['show_after'] ?? null) ? (int) $data['show_after'] : 300;
 @endphp
 <div @if(!empty($data['id']))id="{{ $data['id'] }}"@endif
      x-data="{ visible: false }"
-     @scroll.window="visible = window.scrollY > {{ $showAfter }}"
+     @scroll.window="visible = window.scrollY > @js($showAfter)"
      class="fixed bottom-6 z-50 {{ \Crumbls\Layup\View\BaseView::visibilityClasses($data['hide_on'] ?? []) }} {{ $data['class'] ?? '' }}"
      style="{{ $pos }}; {{ \Crumbls\Layup\View\BaseView::buildInlineStyles($data) }}"
      {!! \Crumbls\Layup\View\BaseView::animationAttributes($data, hasAlpineData: true) !!}
