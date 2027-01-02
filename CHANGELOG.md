@@ -14,6 +14,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Widget auto-discovery now runs when a Filament panel and Layup's developer commands initialize the registry.
 - Removed a leftover browser console log from the builder initializer.
 
+## [1.7.2](https://github.com/Crumbls/layup/compare/v1.7.1...v1.7.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* validate embed sources and serialize Blade data for Alpine ([8b4c17e](https://github.com/Crumbls/layup/commit/8b4c17e61ffc09c2dd2659a3407686270efacb42))
+
 ## [1.7.1](https://github.com/Crumbls/layup/compare/v1.7.0...v1.7.1) (2027-01-02)
 
 
